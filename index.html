@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudCart</title>
+</head>
+<body>
+    <h1>CloudCart Store</h1>
+    <button onclick="loadProducts()">Load Products</button>
+    <ul id="products"></ul>
+
+<script>
+async function loadProducts() {
+    const res = await fetch("/api/products");
+    const data = await res.json();
+    document.getElementById("products").innerHTML =
+        data.map(p => `<li>${p.name} - ₹${p.price}</li>`).join("");
+}
+</script>
+</body>
+</html>
